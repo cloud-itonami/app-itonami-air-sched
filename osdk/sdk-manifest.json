@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-sched-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAirSched",
+  "ontologySha256": "846e1cbc92e3b5c7ea954e4557ceb1b57f442ea26aa6998f78c9004b0d4e3c83",
+  "ontologyMetadataSha256": "9703c73e817f323ed128df9b3960195003c301f2629a8a57f096ec92f37f9eac",
+  "sdkTreeSha256": "301750f808a0c1ffa3e0c7e05754f71b7952d42d581f5604c0cfaf114bd0ce96",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "20bffedbc9a65489231936650dbe4313b9d9da317200d607b4499d487f7c67aa"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1c8b6f99f34d70c19b9e3641c78c361a1623cf5edd29cab89d888c69325a93bb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5f65c8adcb2598af0aafc55482835ae6cd27817b58501247aa42a5b531006aa7"
+    },
+    {
+      "path": "sdk/ontology/actions/allocateAirportSlot.ts",
+      "sha256": "1ba1a3c865100c99d14573ee1b36c4e5a3e062ad884c94354bc64dc0f256921b"
+    },
+    {
+      "path": "sdk/ontology/actions/assignFleetToFlight.ts",
+      "sha256": "b281c75b459b2c56f9644a4c21062acef36b787e4c01af8539dc32b42f31dd1f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCodeshareAgreement.ts",
+      "sha256": "5e019cc8326f5cea479e6ea7d79b835680c60878619d6b83f80552672b48ac79"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFlightSchedule.ts",
+      "sha256": "e18c3d7bd50fae0800f7d7bc44da98bd65f8a304f57a6c6debdf1b5fb57341c6"
+    },
+    {
+      "path": "sdk/ontology/actions/requestAirportSlot.ts",
+      "sha256": "a2eb5fdf036aa3ee1b57fe331004082485fd34adf672541ec38ec15e2061ed26"
+    },
+    {
+      "path": "sdk/ontology/actions/submitFrequencyChange.ts",
+      "sha256": "b6b9b94046d49e7e79a8de7063ca46b14b43fad3d6aa2a2ed4c086e6e24f15ea"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6baf84d7bed1a79eb7ac1e5874f573431ec4c7a8d8798e23818e6d6db6a68d95"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6fe3977dd3af535c28a552dc93661215243cc8b3eacc2ea7b78c7e031a35a592"
+    },
+    {
+      "path": "sdk/ontology/objects/AirportSlot.ts",
+      "sha256": "8446c99ab31feeb499c41809e7cdd7e4c5856ca6f63f6582153e4f89f36499a5"
+    },
+    {
+      "path": "sdk/ontology/objects/CodeshareAgreement.ts",
+      "sha256": "80a4622ad0f7d7f387ed2847b00b33cc92ed18696f14d5cfc65396ff3eba7848"
+    },
+    {
+      "path": "sdk/ontology/objects/FleetAssignment.ts",
+      "sha256": "02cc0034bfb20f17aecfc0e17c80e1abf6035c4ecb542f68da2300fdf75689c2"
+    },
+    {
+      "path": "sdk/ontology/objects/FlightSchedule.ts",
+      "sha256": "206101e66bd61809e3584325a2da07b6b14d111383fef66b2b0ac25e69750a3f"
+    },
+    {
+      "path": "sdk/ontology/objects/FrequencyChange.ts",
+      "sha256": "fdb824644018bee2061390b2a29b046a601621f8ac415d47a31df5bd13b42bcb"
+    },
+    {
+      "path": "sdk/ontology/objects/GateAssignment.ts",
+      "sha256": "3fffe95f6e26fc5cbb651bf179b457dbf95168432a11745d765f8ad46bbff3f3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
