@@ -1,0 +1,193 @@
+import type {
+  ActionDefinition,
+  ActionMetadata,
+  ActionParam,
+  ActionReturnTypeForOptions,
+  ApplyActionOptions,
+  ApplyBatchActionOptions,
+} from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+
+export namespace registerFlightSchedule {
+  // Represents the definition of the parameters for the action
+  export type ParamsDefinition = {
+    arrivalTime: {
+      displayName: 'ArrivalTime';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    carrierCode: {
+      displayName: 'CarrierCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    departureTime: {
+      displayName: 'DepartureTime';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    destinationAirportCode: {
+      displayName: 'DestinationAirportCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    flightNumber: {
+      displayName: 'FlightNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    originAirportCode: {
+      displayName: 'OriginAirportCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+  };
+
+  /**
+   * Register a new flight schedule entry with route, timing, and operating day details.
+   */
+  export interface Params {
+    readonly arrivalTime?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly carrierCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly departureTime?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly destinationAirportCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly flightNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly originAirportCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+  }
+
+  // Represents a fqn of the action
+  export interface Signatures {
+    /**
+     * Register a new flight schedule entry with route, timing, and operating day details.
+     */
+    applyAction<OP extends ApplyActionOptions>(
+      args: registerFlightSchedule.Params,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+
+    batchApplyAction<OP extends ApplyBatchActionOptions>(
+      args: ReadonlyArray<registerFlightSchedule.Params>,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+  }
+}
+
+/**
+ * Register a new flight schedule entry with route, timing, and operating day details.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [arrivalTime]
+ * @param {ActionParam.PrimitiveType<"string">} carrierCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [departureTime]
+ * @param {ActionParam.PrimitiveType<"string">} [destinationAirportCode]
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} flightNumber
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} originAirportCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ */
+export interface registerFlightSchedule extends ActionDefinition<registerFlightSchedule.Signatures> {
+  __DefinitionMetadata?: {
+    apiName: 'registerFlightSchedule';
+    description: 'Register a new flight schedule entry with route, timing, and operating day details.';
+    displayName: '便スケジュール登録';
+    modifiedEntities: {
+      FlightSchedule: {
+        created: true;
+        modified: false;
+      };
+    };
+    parameters: registerFlightSchedule.ParamsDefinition;
+    rid: 'ri.action.register-flight-schedule';
+    status: 'ACTIVE';
+    type: 'action';
+    unsanitizedApiName: 'register-flight-schedule';
+
+    signatures: registerFlightSchedule.Signatures;
+  };
+  apiName: 'registerFlightSchedule';
+  type: 'action';
+  unsanitizedApiName: 'register-flight-schedule';
+  osdkMetadata: typeof $osdkMetadata;
+}
+
+export const registerFlightSchedule: registerFlightSchedule = {
+  apiName: 'registerFlightSchedule',
+  type: 'action',
+  unsanitizedApiName: 'register-flight-schedule',
+  osdkMetadata: $osdkMetadata,
+};
