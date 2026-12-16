@@ -4,8 +4,10 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AirportSlot } from './AirportSlot.js';
 import type { FleetAssignment } from './FleetAssignment.js';
 import type { GateAssignment } from './GateAssignment.js';
-import type { CodeshareAgreement } from './CodeshareAgreement.js';
 import type { FrequencyChange } from './FrequencyChange.js';
+import type { CodeshareAgreement } from './CodeshareAgreement.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -22,7 +24,7 @@ import type {
 export namespace FlightSchedule {
   export type PropertyKeys =
     | 'arrivalTime'
-    | 'carrierCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'departureTime'
     | 'destinationAirportCode'
@@ -31,15 +33,20 @@ export namespace FlightSchedule {
     | 'executionMode'
     | 'flightNumber'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'operatingDays'
     | 'originAirportCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly codeshareAgreement: $SingleLinkAccessor<CodeshareAgreement>;
     readonly fleetAssignments: FleetAssignment.ObjectSet;
-    readonly frequencyChange: $SingleLinkAccessor<FrequencyChange>;
+    readonly frequencyChanges: FrequencyChange.ObjectSet;
     readonly gateAssignments: GateAssignment.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly slotRecords: AirportSlot.ObjectSet;
   }
 
@@ -49,13 +56,13 @@ export namespace FlightSchedule {
      *
      *   display name: 'ArrivalTime'
      */
-    readonly arrivalTime: $PropType['string'] | undefined;
+    readonly arrivalTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CarrierCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carrierCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,7 +74,7 @@ export namespace FlightSchedule {
      *
      *   display name: 'DepartureTime'
      */
-    readonly departureTime: $PropType['string'] | undefined;
+    readonly departureTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -107,9 +114,27 @@ export namespace FlightSchedule {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperatingDays'
+     */
+    readonly operatingDays: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OriginAirportCode'
      */
     readonly originAirportCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,8 +177,8 @@ export interface FlightSchedule extends $ObjectTypeDefinition {
     strictProps: FlightSchedule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FlightSchedule';
-    description: 'A registered airline flight schedule entry containing route, timing, and operational day information.';
-    displayName: '便スケジュール';
+    description: 'A registered airline flight schedule entry containing route, timing, and operational day-of-week information.';
+    displayName: 'Flight Schedule';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,16 +186,18 @@ export interface FlightSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       codeshareAgreement: $ObjectMetadata.Link<CodeshareAgreement, false>;
       fleetAssignments: $ObjectMetadata.Link<FleetAssignment, true>;
-      frequencyChange: $ObjectMetadata.Link<FrequencyChange, false>;
+      frequencyChanges: $ObjectMetadata.Link<FrequencyChange, true>;
       gateAssignments: $ObjectMetadata.Link<GateAssignment, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       slotRecords: $ObjectMetadata.Link<AirportSlot, true>;
     };
     pluralDisplayName: '';
@@ -182,13 +209,13 @@ export interface FlightSchedule extends $ObjectTypeDefinition {
        *
        *   display name: 'ArrivalTime'
        */
-      arrivalTime: $PropertyDef<'string', 'nullable', 'single'>;
+      arrivalTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CarrierCode'
+       *   display name: 'CanonicalTargetId'
        */
-      carrierCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,7 +227,7 @@ export interface FlightSchedule extends $ObjectTypeDefinition {
        *
        *   display name: 'DepartureTime'
        */
-      departureTime: $PropertyDef<'string', 'nullable', 'single'>;
+      departureTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +267,27 @@ export interface FlightSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperatingDays'
+       */
+      operatingDays: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OriginAirportCode'
        */
       originAirportCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-air-sched under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objFlightSchedule = defineObject({
   apiName: "FlightSchedule",
-  displayName: "便スケジュール",
-  pluralDisplayName: "便スケジュールs",
-  description: "A registered airline flight schedule entry containing route, timing, and operational day information.",
+  displayName: "Flight Schedule",
+  pluralDisplayName: "Flight Schedules",
+  description: "A registered airline flight schedule entry containing route, timing, and operational day-of-week information.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     flightNumber: str(),
-    carrierCode: str(),
     originAirportCode: str(),
     destinationAirportCode: str(),
-    departureTime: str(),
-    arrivalTime: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    departureTime: ts(),
+    arrivalTime: ts(),
+    operatingDays: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,49 +154,27 @@ export const objFlightSchedule = defineObject({
 
 export const objAirportSlot = defineObject({
   apiName: "AirportSlot",
-  displayName: "空港スロット",
-  pluralDisplayName: "空港スロットs",
-  description: "An airport slot request or allocation record governing takeoff/landing permission at a specific airport.",
+  displayName: "Airport Slot",
+  pluralDisplayName: "Airport Slots",
+  description: "An airport slot allocation record governing take-off or landing permission at a specific airport.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     airportCode: str(),
-    slotDate: str(),
-    slotTimeWindow: str(),
-    requestedByFlightNumber: str(),
-    allocationStatus: str(),
-    allocatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCodeshareAgreement = defineObject({
-  apiName: "CodeshareAgreement",
-  displayName: "コードシェア契約",
-  pluralDisplayName: "コードシェア契約s",
-  description: "A codeshare registration linking a marketing carrier to an operating carrier for a shared flight route.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    marketingCarrierCode: str(),
-    operatingCarrierCode: str(),
-    sharedFlightNumber: str(),
-    routeOrigin: str(),
-    routeDestination: str(),
-    agreementStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    slotDate: ts(),
+    slotTime: ts(),
+    slotDirection: str(),
+    isAllocated: bool(),
+    requestDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,24 +182,27 @@ export const objCodeshareAgreement = defineObject({
 
 export const objFleetAssignment = defineObject({
   apiName: "FleetAssignment",
-  displayName: "機材割当",
-  pluralDisplayName: "機材割当s",
-  description: "An aircraft type assignment record linking a specific aircraft registration to a flight schedule.",
+  displayName: "Fleet Assignment",
+  pluralDisplayName: "Fleet Assignments",
+  description: "A record binding a specific aircraft registration to a flight schedule for operational execution.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     aircraftRegistration: str(),
-    aircraftType: str(),
     assignedFlightNumber: str(),
-    seatCapacity: int(),
-    assignmentStatus: str(),
-    assignedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    assignmentDate: ts(),
+    isConfirmed: bool(),
+    seatingCapacity: int(),
+    fuelCapacityLitres: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,24 +210,27 @@ export const objFleetAssignment = defineObject({
 
 export const objGateAssignment = defineObject({
   apiName: "GateAssignment",
-  displayName: "ゲート割当",
-  pluralDisplayName: "ゲート割当s",
-  description: "A gate assignment record linking a flight to a specific terminal gate at an airport.",
+  displayName: "Gate Assignment",
+  pluralDisplayName: "Gate Assignments",
+  description: "A record assigning a terminal gate to a flight for passenger boarding and baggage handling.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    airportCode: str(),
-    terminalCode: str(),
     gateCode: str(),
+    terminalCode: str(),
     assignedFlightNumber: str(),
-    boardingStart: str(),
-    boardingEnd: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    boardingStartTime: ts(),
+    isJetBridge: bool(),
+    assignmentDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,24 +238,55 @@ export const objGateAssignment = defineObject({
 
 export const objFrequencyChange = defineObject({
   apiName: "FrequencyChange",
-  displayName: "運航頻度変更",
-  pluralDisplayName: "運航頻度変更s",
-  description: "A record of a change in the operating frequency of a flight route.",
+  displayName: "Frequency Change",
+  pluralDisplayName: "Frequency Changes",
+  description: "A submitted request to modify the operating frequency or schedule of an existing flight route.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    flightNumber: str(),
-    previousFrequency: str(),
-    newFrequency: str(),
+    originalFlightNumber: str(),
+    proposedNewDays: str(),
+    proposedNewDepartureTime: ts(),
     changeReason: str(),
-    effectiveFrom: str(),
-    approvalStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isApproved: bool(),
+    submissionDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCodeshareAgreement = defineObject({
+  apiName: "CodeshareAgreement",
+  displayName: "Codeshare Agreement",
+  pluralDisplayName: "Codeshare Agreements",
+  description: "A registered codeshare agreement between two airlines allowing one carrier to market flights operated by another.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    marketingCarrierCode: str(),
+    operatingCarrierCode: str(),
+    agreementStartDate: ts(),
+    agreementEndDate: ts(),
+    isActive: bool(),
+    registrationDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -299,6 +361,29 @@ export const linkFlightHasGateAssignment = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkFlightHasFrequencyChange = defineLink({
+  apiName: "flightHasFrequencyChange",
+  one: {
+    object: objFlightSchedule,
+    metadata: {
+      apiName: "frequencyChanges",
+      displayName: "frequencyChanges",
+      pluralDisplayName: "frequencyChanges",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFrequencyChange,
+    metadata: {
+      apiName: "flightSchedule",
+      displayName: "flightSchedule",
+      pluralDisplayName: "flightSchedule",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
 export const linkCodeshareCoversFlight = defineLink({
   apiName: "codeshareCoversFlight",
   one: {
@@ -322,40 +407,63 @@ export const linkCodeshareCoversFlight = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFrequencyChangeAffectsFlight = defineLink({
-  apiName: "frequencyChangeAffectsFlight",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "airSchedToRepositoryAnchor",
   one: {
-    object: objFrequencyChange,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "affectedFlights",
-      displayName: "affectedFlights",
-      pluralDisplayName: "affectedFlights",
+      apiName: "airSchedGovernedRecords",
+      displayName: "airSchedGovernedRecords",
+      pluralDisplayName: "airSchedGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFlightSchedule,
     metadata: {
-      apiName: "frequencyChange",
-      displayName: "frequencyChange",
-      pluralDisplayName: "frequencyChange",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "airSchedToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "airSchedDomainItems",
+      displayName: "airSchedDomainItems",
+      pluralDisplayName: "airSchedDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFlightSchedule,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterFlightSchedule = defineCreateObjectAction({
   objectType: objFlightSchedule,
   apiName: "register-flight-schedule",
-  displayName: "便スケジュール登録",
-  description: "Register a new flight schedule entry with route, timing, and operating day details.",
+  displayName: "Register Flight Schedule",
+  description: "Registers a new flight schedule with route, timing, and operating day information.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     flightNumber: reqStr(),
-    carrierCode: reqStr(),
     originAirportCode: reqStr(),
+    destinationAirportCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -367,14 +475,14 @@ export const actionRegisterFlightSchedule = defineCreateObjectAction({
 export const actionRequestAirportSlot = defineCreateObjectAction({
   objectType: objAirportSlot,
   apiName: "request-airport-slot",
-  displayName: "空港スロット要求",
-  description: "Submit a slot request for a specific airport and time window on behalf of a flight.",
+  displayName: "Request Airport Slot",
+  description: "Submits a slot request to the airport authority for a specific departure or arrival window.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     airportCode: reqStr(),
-    slotDate: reqStr(),
-    slotTimeWindow: reqStr(),
+    slotDate: reqTs(),
+    slotTime: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,33 +494,14 @@ export const actionRequestAirportSlot = defineCreateObjectAction({
 export const actionAllocateAirportSlot = defineCreateObjectAction({
   objectType: objAirportSlot,
   apiName: "allocate-airport-slot",
-  displayName: "スロット割当",
-  description: "Allocate or deny a pending airport slot request.",
+  displayName: "Allocate Airport Slot",
+  description: "Confirms and allocates a previously requested airport slot.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     airportCode: reqStr(),
-    slotDate: reqStr(),
-    slotTimeWindow: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterCodeshareAgreement = defineCreateObjectAction({
-  objectType: objCodeshareAgreement,
-  apiName: "register-codeshare-agreement",
-  displayName: "コードシェア登録",
-  description: "Register a new codeshare agreement between a marketing and operating carrier.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    marketingCarrierCode: reqStr(),
-    operatingCarrierCode: reqStr(),
-    sharedFlightNumber: reqStr(),
+    slotDate: reqTs(),
+    slotTime: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -424,14 +513,14 @@ export const actionRegisterCodeshareAgreement = defineCreateObjectAction({
 export const actionAssignFleetToFlight = defineCreateObjectAction({
   objectType: objFleetAssignment,
   apiName: "assign-fleet-to-flight",
-  displayName: "機材割当",
-  description: "Assign an aircraft type and registration to a flight schedule.",
+  displayName: "Assign Fleet to Flight",
+  description: "Binds a specific aircraft registration to a flight schedule for operational execution.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     aircraftRegistration: reqStr(),
-    aircraftType: reqStr(),
     assignedFlightNumber: reqStr(),
+    assignmentDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -443,14 +532,33 @@ export const actionAssignFleetToFlight = defineCreateObjectAction({
 export const actionSubmitFrequencyChange = defineCreateObjectAction({
   objectType: objFrequencyChange,
   apiName: "submit-frequency-change",
-  displayName: "運航頻度変更申請",
-  description: "Submit a frequency change request for an existing flight route.",
+  displayName: "Submit Frequency Change",
+  description: "Submits a request to modify the operating frequency of an existing flight route.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    flightNumber: reqStr(),
-    previousFrequency: reqStr(),
-    newFrequency: reqStr(),
+    originalFlightNumber: reqStr(),
+    proposedNewDays: reqStr(),
+    proposedNewDepartureTime: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterCodeshareAgreement = defineCreateObjectAction({
+  objectType: objCodeshareAgreement,
+  apiName: "register-codeshare-agreement",
+  displayName: "Register Codeshare Agreement",
+  description: "Registers a new codeshare agreement between a marketing and operating carrier.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    marketingCarrierCode: reqStr(),
+    operatingCarrierCode: reqStr(),
+    agreementStartDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

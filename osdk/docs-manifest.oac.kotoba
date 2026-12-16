@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-air-sched
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.airsched.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-air-sched")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 2107)
+    (:md/sha256 "6251c18d187619549029f077f2035ddf3ab5c5855f27ae51f05cc27af06fd4a8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 14707)
+    (:md/sha256 "f33693acf1652e6a187ddfad9aefa6acb452bc79cead45a00a8477902d1a4469"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 19502)
+    (:md/sha256 "3f14c0ced68f0e55dcc50fc2ad1301bb3cf4f328f010fa49ba0d50f9dfdd3e1d"))
+
+)

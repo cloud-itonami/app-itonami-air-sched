@@ -15,12 +15,12 @@ export namespace registerFlightSchedule {
       displayName: 'ArrivalTime';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'timestamp';
     };
-    carrierCode: {
-      displayName: 'CarrierCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -33,12 +33,12 @@ export namespace registerFlightSchedule {
       displayName: 'DepartureTime';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'timestamp';
     };
     destinationAirportCode: {
       displayName: 'DestinationAirportCode';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -71,10 +71,28 @@ export namespace registerFlightSchedule {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    operatingDays: {
+      displayName: 'OperatingDays';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     originAirportCode: {
       displayName: 'OriginAirportCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,18 +110,18 @@ export namespace registerFlightSchedule {
   };
 
   /**
-   * Register a new flight schedule entry with route, timing, and operating day details.
+   * Registers a new flight schedule with route, timing, and operating day information.
    */
   export interface Params {
-    readonly arrivalTime?: ActionParam.PrimitiveType<'string'> | null;
+    readonly arrivalTime?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly carrierCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly departureTime?: ActionParam.PrimitiveType<'string'> | null;
+    readonly departureTime?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly destinationAirportCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly destinationAirportCode: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -115,7 +133,13 @@ export namespace registerFlightSchedule {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly operatingDays?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly originAirportCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerFlightSchedule {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new flight schedule entry with route, timing, and operating day details.
+     * Registers a new flight schedule with route, timing, and operating day information.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerFlightSchedule.Params,
@@ -140,31 +164,34 @@ export namespace registerFlightSchedule {
 }
 
 /**
- * Register a new flight schedule entry with route, timing, and operating day details.
+ * Registers a new flight schedule with route, timing, and operating day information.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [arrivalTime]
- * @param {ActionParam.PrimitiveType<"string">} carrierCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [arrivalTime]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [departureTime]
- * @param {ActionParam.PrimitiveType<"string">} [destinationAirportCode]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [departureTime]
+ * @param {ActionParam.PrimitiveType<"string">} destinationAirportCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} flightNumber
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [operatingDays]
  * @param {ActionParam.PrimitiveType<"string">} originAirportCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerFlightSchedule extends ActionDefinition<registerFlightSchedule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerFlightSchedule';
-    description: 'Register a new flight schedule entry with route, timing, and operating day details.';
-    displayName: '便スケジュール登録';
+    description: 'Registers a new flight schedule with route, timing, and operating day information.';
+    displayName: 'Register Flight Schedule';
     modifiedEntities: {
       FlightSchedule: {
         created: true;

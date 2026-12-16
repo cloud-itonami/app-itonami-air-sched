@@ -17,31 +17,34 @@ import type {
 
 export namespace FrequencyChange {
   export type PropertyKeys =
-    | 'approvalStatus'
+    | 'canonicalTargetId'
     | 'changeReason'
     | 'createdAt'
-    | 'effectiveFrom'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'flightNumber'
     | 'governanceStatus'
-    | 'newFrequency'
-    | 'previousFrequency'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'originalFlightNumber'
+    | 'proposedNewDays'
+    | 'proposedNewDepartureTime'
+    | 'repositoryAnchorId'
+    | 'submissionDate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedFlights: FlightSchedule.ObjectSet;
+    readonly flightSchedule: $SingleLinkAccessor<FlightSchedule>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,12 +57,6 @@ export namespace FrequencyChange {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveFrom'
-     */
-    readonly effectiveFrom: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +78,51 @@ export namespace FrequencyChange {
     /**
      *   property status: active
      *
-     *   display name: 'FlightNumber'
-     */
-    readonly flightNumber: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NewFrequency'
+     *   display name: 'IsApproved'
      */
-    readonly newFrequency: $PropType['string'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreviousFrequency'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly previousFrequency: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OriginalFlightNumber'
+     */
+    readonly originalFlightNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProposedNewDays'
+     */
+    readonly proposedNewDays: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProposedNewDepartureTime'
+     */
+    readonly proposedNewDepartureTime: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmissionDate'
+     */
+    readonly submissionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +165,8 @@ export interface FrequencyChange extends $ObjectTypeDefinition {
     strictProps: FrequencyChange.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FrequencyChange';
-    description: 'A record of a change in the operating frequency of a flight route.';
-    displayName: '運航頻度変更';
+    description: 'A submitted request to modify the operating frequency or schedule of an existing flight route.';
+    displayName: 'Frequency Change';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +174,13 @@ export interface FrequencyChange extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedFlights: $ObjectMetadata.Link<FlightSchedule, true>;
+      flightSchedule: $ObjectMetadata.Link<FlightSchedule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +189,9 @@ export interface FrequencyChange extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,12 +204,6 @@ export interface FrequencyChange extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveFrom'
-       */
-      effectiveFrom: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +225,51 @@ export interface FrequencyChange extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlightNumber'
-       */
-      flightNumber: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NewFrequency'
+       *   display name: 'IsApproved'
        */
-      newFrequency: $PropertyDef<'string', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreviousFrequency'
+       *   display name: 'OntologyVerificationState'
        */
-      previousFrequency: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OriginalFlightNumber'
+       */
+      originalFlightNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProposedNewDays'
+       */
+      proposedNewDays: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProposedNewDepartureTime'
+       */
+      proposedNewDepartureTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmissionDate'
+       */
+      submissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

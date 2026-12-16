@@ -18,16 +18,19 @@ import type {
 export namespace FleetAssignment {
   export type PropertyKeys =
     | 'aircraftRegistration'
-    | 'aircraftType'
-    | 'assignedAt'
     | 'assignedFlightNumber'
-    | 'assignmentStatus'
+    | 'assignmentDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fuelCapacityLitres'
     | 'governanceStatus'
-    | 'seatCapacity'
+    | 'isConfirmed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'seatingCapacity'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -45,27 +48,21 @@ export namespace FleetAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'AircraftType'
-     */
-    readonly aircraftType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AssignedAt'
-     */
-    readonly assignedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AssignedFlightNumber'
      */
     readonly assignedFlightNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssignmentStatus'
+     *   display name: 'AssignmentDate'
      */
-    readonly assignmentStatus: $PropType['string'] | undefined;
+    readonly assignmentDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +90,39 @@ export namespace FleetAssignment {
     /**
      *   property status: active
      *
+     *   display name: 'FuelCapacityLitres'
+     */
+    readonly fuelCapacityLitres: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeatCapacity'
+     *   display name: 'IsConfirmed'
      */
-    readonly seatCapacity: $PropType['integer'] | undefined;
+    readonly isConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeatingCapacity'
+     */
+    readonly seatingCapacity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +165,8 @@ export interface FleetAssignment extends $ObjectTypeDefinition {
     strictProps: FleetAssignment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FleetAssignment';
-    description: 'An aircraft type assignment record linking a specific aircraft registration to a flight schedule.';
-    displayName: '機材割当';
+    description: 'A record binding a specific aircraft registration to a flight schedule for operational execution.';
+    displayName: 'Fleet Assignment';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,10 +174,10 @@ export interface FleetAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       flightSchedule: $ObjectMetadata.Link<FlightSchedule, false>;
@@ -174,27 +195,21 @@ export interface FleetAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AircraftType'
-       */
-      aircraftType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AssignedAt'
-       */
-      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AssignedFlightNumber'
        */
       assignedFlightNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssignmentStatus'
+       *   display name: 'AssignmentDate'
        */
-      assignmentStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      assignmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +237,39 @@ export interface FleetAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FuelCapacityLitres'
+       */
+      fuelCapacityLitres: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeatCapacity'
+       *   display name: 'IsConfirmed'
        */
-      seatCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeatingCapacity'
+       */
+      seatingCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

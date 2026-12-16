@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-sched-v1",
   "ontologyApiName": "cloudItonamiAppItonamiAirSched",
-  "ontologySha256": "846e1cbc92e3b5c7ea954e4557ceb1b57f442ea26aa6998f78c9004b0d4e3c83",
-  "ontologyMetadataSha256": "9703c73e817f323ed128df9b3960195003c301f2629a8a57f096ec92f37f9eac",
-  "sdkTreeSha256": "301750f808a0c1ffa3e0c7e05754f71b7952d42d581f5604c0cfaf114bd0ce96",
-  "fileCount": 20,
+  "ontologySha256": "1a13b62464cbf5e0de434c1e44e659c8615af3648a2bdbdce9ad60fdee3d47cc",
+  "ontologyMetadataSha256": "d684cd4b031562d3c7cdc808e4416ef5fec9028f0dea10a69c8fdd0410a0f82b",
+  "sdkTreeSha256": "5d6c812c3f848406d3e275a8de441d00baad77996947893cffc1df24c78ac5e4",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "1c8b6f99f34d70c19b9e3641c78c361a1623cf5edd29cab89d888c69325a93bb"
+      "sha256": "43d69869df4edfe46ee150099d637ab958a754b92f93550cd22733a0a913ceb8"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/allocateAirportSlot.ts",
-      "sha256": "1ba1a3c865100c99d14573ee1b36c4e5a3e062ad884c94354bc64dc0f256921b"
+      "sha256": "97545afe979f707b50c58d4ea86637c7cbf5b717fff7582e7cfafd2561f29893"
     },
     {
       "path": "sdk/ontology/actions/assignFleetToFlight.ts",
-      "sha256": "b281c75b459b2c56f9644a4c21062acef36b787e4c01af8539dc32b42f31dd1f"
+      "sha256": "c019f7588f097bbb8fde8448f0fd7b08f2b7231cfaa301285a60fe2bbd6eb01f"
     },
     {
       "path": "sdk/ontology/actions/registerCodeshareAgreement.ts",
-      "sha256": "5e019cc8326f5cea479e6ea7d79b835680c60878619d6b83f80552672b48ac79"
+      "sha256": "8ccc79d025239bdd5240f69cbefe3e041f8853a845c08bbf7b6e498d124fa229"
     },
     {
       "path": "sdk/ontology/actions/registerFlightSchedule.ts",
-      "sha256": "e18c3d7bd50fae0800f7d7bc44da98bd65f8a304f57a6c6debdf1b5fb57341c6"
+      "sha256": "2eebcd5e2859c3df8422f8d43f559f9993f683d606dde7324d92a6472c490fa7"
     },
     {
       "path": "sdk/ontology/actions/requestAirportSlot.ts",
-      "sha256": "a2eb5fdf036aa3ee1b57fe331004082485fd34adf672541ec38ec15e2061ed26"
+      "sha256": "ffb23a81a1dca45c10d66b24ac5c48cfe6e75fcd0dca5ab24a4f9b010be4013e"
     },
     {
       "path": "sdk/ontology/actions/submitFrequencyChange.ts",
-      "sha256": "b6b9b94046d49e7e79a8de7063ca46b14b43fad3d6aa2a2ed4c086e6e24f15ea"
+      "sha256": "10b2c9d7774fec8acb126e665f3a084ce182097adf6a5d7182d2cdb6ee47a07a"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "6baf84d7bed1a79eb7ac1e5874f573431ec4c7a8d8798e23818e6d6db6a68d95"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "6fe3977dd3af535c28a552dc93661215243cc8b3eacc2ea7b78c7e031a35a592"
+      "sha256": "ad8fa89db76dfba20fab5d83207170aab4056d0a35910a207a2f78fee04e18ce"
     },
     {
       "path": "sdk/ontology/objects/AirportSlot.ts",
-      "sha256": "8446c99ab31feeb499c41809e7cdd7e4c5856ca6f63f6582153e4f89f36499a5"
+      "sha256": "f98c80d31d5f82caa7a4b84dae956d2b8482afed55bdfbfac08f1843dde7c328"
     },
     {
       "path": "sdk/ontology/objects/CodeshareAgreement.ts",
-      "sha256": "80a4622ad0f7d7f387ed2847b00b33cc92ed18696f14d5cfc65396ff3eba7848"
+      "sha256": "fad5f8fa7530b7d334aa78891ea9d8421440b79004dcae138cb38d081432fd69"
     },
     {
       "path": "sdk/ontology/objects/FleetAssignment.ts",
-      "sha256": "02cc0034bfb20f17aecfc0e17c80e1abf6035c4ecb542f68da2300fdf75689c2"
+      "sha256": "e7aaa21461a6d6d8d04a2477cc5cfe9dfe46f2922d3049a2ebe440717dcb529b"
     },
     {
       "path": "sdk/ontology/objects/FlightSchedule.ts",
-      "sha256": "206101e66bd61809e3584325a2da07b6b14d111383fef66b2b0ac25e69750a3f"
+      "sha256": "e19a581a61f21bd6a438b682a51d7e344f8f9eab1dcf6b2a907063fb4659fd5a"
     },
     {
       "path": "sdk/ontology/objects/FrequencyChange.ts",
-      "sha256": "fdb824644018bee2061390b2a29b046a601621f8ac415d47a31df5bd13b42bcb"
+      "sha256": "71d2b47be61e22ba8fd7b71f9f1116ae42cc4885f3e6c1de6644bf1d0ddb975e"
     },
     {
       "path": "sdk/ontology/objects/GateAssignment.ts",
-      "sha256": "3fffe95f6e26fc5cbb651bf179b457dbf95168432a11745d765f8ad46bbff3f3"
+      "sha256": "567a0229b4a0642b9f29270edc14acafa8c8198680da49558f464bb05ea19104"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "99ea6042b952c2a9e00212e42d50e9a3f1de73e82d35b7f4683b5057a0121d7d"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "08548e23a1be6ed5e7546a24bfe397588113f805fa5bc8082a0769efe23e03a9"
     },
     {
       "path": "sdk/ontology/queries.ts",
