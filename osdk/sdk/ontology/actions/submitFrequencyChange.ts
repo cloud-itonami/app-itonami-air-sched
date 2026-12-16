@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitFrequencyChange {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalStatus: {
-      displayName: 'ApprovalStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -28,12 +28,6 @@ export namespace submitFrequencyChange {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    effectiveFrom: {
-      displayName: 'EffectiveFrom';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,29 +47,53 @@ export namespace submitFrequencyChange {
       nullable: false;
       type: 'string';
     };
-    flightNumber: {
-      displayName: 'FlightNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    newFrequency: {
-      displayName: 'NewFrequency';
+    isApproved: {
+      displayName: 'IsApproved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    originalFlightNumber: {
+      displayName: 'OriginalFlightNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    previousFrequency: {
-      displayName: 'PreviousFrequency';
+    proposedNewDays: {
+      displayName: 'ProposedNewDays';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    proposedNewDepartureTime: {
+      displayName: 'ProposedNewDepartureTime';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    submissionDate: {
+      displayName: 'SubmissionDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,16 +110,14 @@ export namespace submitFrequencyChange {
   };
 
   /**
-   * Submit a frequency change request for an existing flight route.
+   * Submits a request to modify the operating frequency of an existing flight route.
    */
   export interface Params {
-    readonly approvalStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly changeReason?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly effectiveFrom?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +125,21 @@ export namespace submitFrequencyChange {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly flightNumber: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly newFrequency: ActionParam.PrimitiveType<'string'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly previousFrequency: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly originalFlightNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly proposedNewDays: ActionParam.PrimitiveType<'string'>;
+
+    readonly proposedNewDepartureTime: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submissionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace submitFrequencyChange {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a frequency change request for an existing flight route.
+     * Submits a request to modify the operating frequency of an existing flight route.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitFrequencyChange.Params,
@@ -140,31 +164,34 @@ export namespace submitFrequencyChange {
 }
 
 /**
- * Submit a frequency change request for an existing flight route.
+ * Submits a request to modify the operating frequency of an existing flight route.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [approvalStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [changeReason]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [effectiveFrom]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} flightNumber
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} newFrequency
- * @param {ActionParam.PrimitiveType<"string">} previousFrequency
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} originalFlightNumber
+ * @param {ActionParam.PrimitiveType<"string">} proposedNewDays
+ * @param {ActionParam.PrimitiveType<"timestamp">} proposedNewDepartureTime
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submissionDate]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitFrequencyChange extends ActionDefinition<submitFrequencyChange.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitFrequencyChange';
-    description: 'Submit a frequency change request for an existing flight route.';
-    displayName: '運航頻度変更申請';
+    description: 'Submits a request to modify the operating frequency of an existing flight route.';
+    displayName: 'Submit Frequency Change';
     modifiedEntities: {
       FrequencyChange: {
         created: true;

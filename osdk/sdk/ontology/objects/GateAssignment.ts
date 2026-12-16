@@ -17,16 +17,19 @@ import type {
 
 export namespace GateAssignment {
   export type PropertyKeys =
-    | 'airportCode'
     | 'assignedFlightNumber'
-    | 'boardingEnd'
-    | 'boardingStart'
+    | 'assignmentDate'
+    | 'boardingStartTime'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'gateCode'
     | 'governanceStatus'
+    | 'isJetBridge'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'terminalCode'
     | 'updatedAt'
     | 'validationDigest';
@@ -39,27 +42,27 @@ export namespace GateAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'AirportCode'
-     */
-    readonly airportCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AssignedFlightNumber'
      */
     readonly assignedFlightNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BoardingEnd'
+     *   display name: 'AssignmentDate'
      */
-    readonly boardingEnd: $PropType['string'] | undefined;
+    readonly assignmentDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BoardingStart'
+     *   display name: 'BoardingStartTime'
      */
-    readonly boardingStart: $PropType['string'] | undefined;
+    readonly boardingStartTime: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,6 +99,24 @@ export namespace GateAssignment {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsJetBridge'
+     */
+    readonly isJetBridge: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +165,8 @@ export interface GateAssignment extends $ObjectTypeDefinition {
     strictProps: GateAssignment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GateAssignment';
-    description: 'A gate assignment record linking a flight to a specific terminal gate at an airport.';
-    displayName: 'ゲート割当';
+    description: 'A record assigning a terminal gate to a flight for passenger boarding and baggage handling.';
+    displayName: 'Gate Assignment';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,10 +174,10 @@ export interface GateAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       flightSchedule: $ObjectMetadata.Link<FlightSchedule, false>;
@@ -168,27 +189,27 @@ export interface GateAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AirportCode'
-       */
-      airportCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AssignedFlightNumber'
        */
       assignedFlightNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BoardingEnd'
+       *   display name: 'AssignmentDate'
        */
-      boardingEnd: $PropertyDef<'string', 'nullable', 'single'>;
+      assignmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BoardingStart'
+       *   display name: 'BoardingStartTime'
        */
-      boardingStart: $PropertyDef<'string', 'nullable', 'single'>;
+      boardingStartTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,6 +246,24 @@ export interface GateAssignment extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsJetBridge'
+       */
+      isJetBridge: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

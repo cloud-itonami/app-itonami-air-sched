@@ -18,16 +18,19 @@ import type {
 export namespace AirportSlot {
   export type PropertyKeys =
     | 'airportCode'
-    | 'allocatedAt'
-    | 'allocationStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'requestedByFlightNumber'
+    | 'isAllocated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requestDate'
     | 'slotDate'
-    | 'slotTimeWindow'
+    | 'slotDirection'
+    | 'slotTime'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -45,15 +48,9 @@ export namespace AirportSlot {
     /**
      *   property status: active
      *
-     *   display name: 'AllocatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allocatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AllocationStatus'
-     */
-    readonly allocationStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +84,45 @@ export namespace AirportSlot {
     /**
      *   property status: active
      *
-     *   display name: 'RequestedByFlightNumber'
+     *   display name: 'IsAllocated'
      */
-    readonly requestedByFlightNumber: $PropType['string'] | undefined;
+    readonly isAllocated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestDate'
+     */
+    readonly requestDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SlotDate'
      */
-    readonly slotDate: $PropType['string'] | undefined;
+    readonly slotDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotTimeWindow'
+     *   display name: 'SlotDirection'
      */
-    readonly slotTimeWindow: $PropType['string'] | undefined;
+    readonly slotDirection: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SlotTime'
+     */
+    readonly slotTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +165,8 @@ export interface AirportSlot extends $ObjectTypeDefinition {
     strictProps: AirportSlot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AirportSlot';
-    description: 'An airport slot request or allocation record governing takeoff/landing permission at a specific airport.';
-    displayName: '空港スロット';
+    description: 'An airport slot allocation record governing take-off or landing permission at a specific airport.';
+    displayName: 'Airport Slot';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,10 +174,10 @@ export interface AirportSlot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       flightSchedule: $ObjectMetadata.Link<FlightSchedule, false>;
@@ -174,15 +195,9 @@ export interface AirportSlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllocatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      allocatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AllocationStatus'
-       */
-      allocationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +231,45 @@ export interface AirportSlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequestedByFlightNumber'
+       *   display name: 'IsAllocated'
        */
-      requestedByFlightNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      isAllocated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestDate'
+       */
+      requestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SlotDate'
        */
-      slotDate: $PropertyDef<'string', 'nullable', 'single'>;
+      slotDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotTimeWindow'
+       *   display name: 'SlotDirection'
        */
-      slotTimeWindow: $PropertyDef<'string', 'nullable', 'single'>;
+      slotDirection: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SlotTime'
+       */
+      slotTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

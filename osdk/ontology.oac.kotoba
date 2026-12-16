@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-air-sched")
   (:iri-base "https://itonami.cloud/ns/air-sched#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :air-sched/FlightSchedule
     (:extends [:kotoba/Resource])
-    (:implements [:air-sched/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sched/entityId)
-    (:required [:air-sched/entityId :air-sched/flightNumber :air-sched/carrierCode :air-sched/originAirportCode :air-sched/destinationAirportCode :air-sched/departureTime :air-sched/arrivalTime])
-    (:invariant "A FlightSchedule in DRAFT state must not have any confirmed AirportSlot allocations.")
-    (:meaning "governs the state transitions of a FlightSchedule from DRAFT through APPROVED to ACTIVE or SUSPENDED"))
+    (:required [:air-sched/entityId :air-sched/flightNumber :air-sched/originAirportCode :air-sched/destinationAirportCode :air-sched/departureTime :air-sched/arrivalTime :air-sched/operatingDays])
+    (:invariant "A FlightSchedule must have at least one AirportSlot linked before it can be marked as operationally ready.")
+    (:meaning "governor"))
 
   (class :air-sched/AirportSlot
     (:extends [:kotoba/Resource])
-    (:implements [:air-sched/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sched/entityId)
-    (:required [:air-sched/entityId :air-sched/airportCode :air-sched/slotDate :air-sched/slotTimeWindow :air-sched/requestedByFlightNumber :air-sched/allocationStatus :air-sched/allocatedAt])
-    (:invariant "An AirportSlot can only be allocated when its allocationStatus is PENDING and the associated FlightSchedule is in APPROVED state.")
-    (:meaning "defines which entity has authority to allocate or deny an AirportSlot"))
-
-  (class :air-sched/CodeshareAgreement
-    (:extends [:kotoba/Resource])
-    (:implements [:air-sched/DomainGovernedArtifact])
-    (:primary-key :air-sched/entityId)
-    (:required [:air-sched/entityId :air-sched/marketingCarrierCode :air-sched/operatingCarrierCode :air-sched/sharedFlightNumber :air-sched/routeOrigin :air-sched/routeDestination :air-sched/agreementStatus])
-    (:invariant "No two ACTIVE CodeshareAgreements may share the same marketingCarrierCode, operatingCarrierCode, and routeOrigin/routeDestination combinatio")
-    (:meaning "ensures that a CodeshareAgreement references valid carrier codes and does not overlap with conflicting agreements on the same route"))
+    (:required [:air-sched/entityId :air-sched/airportCode :air-sched/slotDate :air-sched/slotTime :air-sched/slotDirection :air-sched/isAllocated :air-sched/requestDate])
+    (:invariant "An AirportSlot can only be allocated by the authority named in its allocationAuthority property; no other entity may confirm allocation.")
+    (:meaning "validator"))
 
   (class :air-sched/FleetAssignment
     (:extends [:kotoba/Resource])
-    (:implements [:air-sched/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sched/entityId)
-    (:required [:air-sched/entityId :air-sched/aircraftRegistration :air-sched/aircraftType :air-sched/assignedFlightNumber :air-sched/seatCapacity :air-sched/assignmentStatus :air-sched/assignedAt])
-    (:invariant "The seatCapacity of a FleetAssignment must be a positive integer greater than zero.")
-    (:meaning "validates that a FleetAssignment does not exceed the physical seat capacity of the assigned aircraft"))
+    (:required [:air-sched/entityId :air-sched/aircraftRegistration :air-sched/assignedFlightNumber :air-sched/assignmentDate :air-sched/isConfirmed :air-sched/seatingCapacity :air-sched/fuelCapacityLitres])
+    (:invariant "A FleetAssignment must reference an aircraftRegistration that exists in the fleet registry and whose aircraftType is compatible with the lin")
+    (:meaning "invariant-enforcer"))
 
   (class :air-sched/GateAssignment
     (:extends [:kotoba/Resource])
-    (:implements [:air-sched/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sched/entityId)
-    (:required [:air-sched/entityId :air-sched/airportCode :air-sched/terminalCode :air-sched/gateCode :air-sched/assignedFlightNumber :air-sched/boardingStart :air-sched/boardingEnd])
-    (:invariant "Two GateAssignments at the same airportCode and gateCode must not have overlapping boardingStart/boardingEnd intervals.")
-    (:meaning "prevents overlapping boarding windows on the same gate at the same airport"))
+    (:required [:air-sched/entityId :air-sched/gateCode :air-sched/terminalCode :air-sched/assignedFlightNumber :air-sched/boardingStartTime :air-sched/isJetBridge :air-sched/assignmentDate])
+    (:invariant "A CodeshareAgreement must have agreementStartDate strictly before agreementEndDate, and isActive must be false once agreementEndDate has pas")
+    (:meaning "temporal-guard"))
 
   (class :air-sched/FrequencyChange
     (:extends [:kotoba/Resource])
-    (:implements [:air-sched/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :air-sched/entityId)
-    (:required [:air-sched/entityId :air-sched/flightNumber :air-sched/previousFrequency :air-sched/newFrequency :air-sched/changeReason :air-sched/effectiveFrom :air-sched/approvalStatus])
+    (:required [:air-sched/entityId :air-sched/originalFlightNumber :air-sched/proposedNewDays :air-sched/proposedNewDepartureTime :air-sched/changeReason :air-sched/isApproved :air-sched/submissionDate])
+    (:invariant "A FrequencyChange cannot be approved (isApproved = true) unless it is linked to a FlightSchedule that is not itself under a pending Frequenc")
+    (:meaning "approval-gate"))
+
+  (class :air-sched/CodeshareAgreement
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :air-sched/entityId)
+    (:required [:air-sched/entityId :air-sched/marketingCarrierCode :air-sched/operatingCarrierCode :air-sched/agreementStartDate :air-sched/agreementEndDate :air-sched/isActive :air-sched/registrationDate])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record of a change in the operating frequency of a flight route."))
+    (:meaning "A registered codeshare agreement between two airlines allowing one carrier to market flights operated by another."))
 
   (relation :air-sched/flightHasSlot
     (:from :air-sched/FlightSchedule)
@@ -73,50 +81,62 @@
     (:to :air-sched/GateAssignment)
     (:foreign-key :air-sched/entityId))
 
+  (relation :air-sched/flightHasFrequencyChange
+    (:from :air-sched/FlightSchedule)
+    (:to :air-sched/FrequencyChange)
+    (:foreign-key :air-sched/entityId))
+
   (relation :air-sched/codeshareCoversFlight
     (:from :air-sched/CodeshareAgreement)
     (:to :air-sched/FlightSchedule)
     (:foreign-key :air-sched/entityId))
 
-  (relation :air-sched/frequencyChangeAffectsFlight
-    (:from :air-sched/FrequencyChange)
-    (:to :air-sched/FlightSchedule)
-    (:foreign-key :air-sched/entityId))
+  (cross-relation :air-sched/airSchedToRepositoryAnchor
+    (:from :air-sched/FlightSchedule)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :air-sched/repositoryAnchorId))
+
+  (cross-relation :air-sched/airSchedToCanonicalParent
+    (:from :air-sched/FlightSchedule)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :air-sched/canonicalTargetId))
 
   (action :air-sched/register-flight-schedule
     (:target :air-sched/FlightSchedule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new flight schedule entry with route, timing, and operating day details."))
+    (:meaning "Registers a new flight schedule with route, timing, and operating day information."))
 
   (action :air-sched/request-airport-slot
     (:target :air-sched/AirportSlot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Submit a slot request for a specific airport and time window on behalf of a flight."))
+    (:meaning "Submits a slot request to the airport authority for a specific departure or arrival window."))
 
   (action :air-sched/allocate-airport-slot
     (:target :air-sched/AirportSlot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Allocate or deny a pending airport slot request."))
-
-  (action :air-sched/register-codeshare-agreement
-    (:target :air-sched/CodeshareAgreement)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Register a new codeshare agreement between a marketing and operating carrier."))
+    (:meaning "Confirms and allocates a previously requested airport slot."))
 
   (action :air-sched/assign-fleet-to-flight
     (:target :air-sched/FleetAssignment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assign an aircraft type and registration to a flight schedule."))
+    (:meaning "Binds a specific aircraft registration to a flight schedule for operational execution."))
 
   (action :air-sched/submit-frequency-change
     (:target :air-sched/FrequencyChange)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Submit a frequency change request for an existing flight route."))
+    (:meaning "Submits a request to modify the operating frequency of an existing flight route."))
+
+  (action :air-sched/register-codeshare-agreement
+    (:target :air-sched/CodeshareAgreement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new codeshare agreement between a marketing and operating carrier."))
 
 )

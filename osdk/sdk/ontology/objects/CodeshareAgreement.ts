@@ -17,17 +17,20 @@ import type {
 
 export namespace CodeshareAgreement {
   export type PropertyKeys =
-    | 'agreementStatus'
+    | 'agreementEndDate'
+    | 'agreementStartDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
     | 'marketingCarrierCode'
+    | 'ontologyVerificationState'
     | 'operatingCarrierCode'
-    | 'routeDestination'
-    | 'routeOrigin'
-    | 'sharedFlightNumber'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,9 +42,21 @@ export namespace CodeshareAgreement {
     /**
      *   property status: active
      *
-     *   display name: 'AgreementStatus'
+     *   display name: 'AgreementEndDate'
      */
-    readonly agreementStatus: $PropType['string'] | undefined;
+    readonly agreementEndDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AgreementStartDate'
+     */
+    readonly agreementStartDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +90,21 @@ export namespace CodeshareAgreement {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'MarketingCarrierCode'
      */
     readonly marketingCarrierCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +114,15 @@ export namespace CodeshareAgreement {
     /**
      *   property status: active
      *
-     *   display name: 'RouteDestination'
+     *   display name: 'RegistrationDate'
      */
-    readonly routeDestination: $PropType['string'] | undefined;
+    readonly registrationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteOrigin'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routeOrigin: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SharedFlightNumber'
-     */
-    readonly sharedFlightNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +165,8 @@ export interface CodeshareAgreement extends $ObjectTypeDefinition {
     strictProps: CodeshareAgreement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CodeshareAgreement';
-    description: 'A codeshare registration linking a marketing carrier to an operating carrier for a shared flight route.';
-    displayName: 'コードシェア契約';
+    description: 'A registered codeshare agreement between two airlines allowing one carrier to market flights operated by another.';
+    displayName: 'Codeshare Agreement';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,10 +174,10 @@ export interface CodeshareAgreement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       coveredFlights: $ObjectMetadata.Link<FlightSchedule, true>;
@@ -168,9 +189,21 @@ export interface CodeshareAgreement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AgreementStatus'
+       *   display name: 'AgreementEndDate'
        */
-      agreementStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      agreementEndDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AgreementStartDate'
+       */
+      agreementStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +237,21 @@ export interface CodeshareAgreement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'MarketingCarrierCode'
        */
       marketingCarrierCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +261,15 @@ export interface CodeshareAgreement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RouteDestination'
+       *   display name: 'RegistrationDate'
        */
-      routeDestination: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteOrigin'
+       *   display name: 'RepositoryAnchorId'
        */
-      routeOrigin: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SharedFlightNumber'
-       */
-      sharedFlightNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

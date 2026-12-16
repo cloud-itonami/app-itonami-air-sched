@@ -17,26 +17,20 @@ export namespace assignFleetToFlight {
       nullable: false;
       type: 'string';
     };
-    aircraftType: {
-      displayName: 'AircraftType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    assignedAt: {
-      displayName: 'AssignedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     assignedFlightNumber: {
       displayName: 'AssignedFlightNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    assignmentStatus: {
-      displayName: 'AssignmentStatus';
+    assignmentDate: {
+      displayName: 'AssignmentDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,14 +59,38 @@ export namespace assignFleetToFlight {
       nullable: false;
       type: 'string';
     };
+    fuelCapacityLitres: {
+      displayName: 'FuelCapacityLitres';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    seatCapacity: {
-      displayName: 'SeatCapacity';
+    isConfirmed: {
+      displayName: 'IsConfirmed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    seatingCapacity: {
+      displayName: 'SeatingCapacity';
       multiplicity: false;
       nullable: true;
       type: 'integer';
@@ -92,18 +110,16 @@ export namespace assignFleetToFlight {
   };
 
   /**
-   * Assign an aircraft type and registration to a flight schedule.
+   * Binds a specific aircraft registration to a flight schedule for operational execution.
    */
   export interface Params {
     readonly aircraftRegistration: ActionParam.PrimitiveType<'string'>;
 
-    readonly aircraftType: ActionParam.PrimitiveType<'string'>;
-
-    readonly assignedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly assignedFlightNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly assignmentStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly assignmentDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,9 +129,17 @@ export namespace assignFleetToFlight {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fuelCapacityLitres?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly seatCapacity?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly seatingCapacity?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace assignFleetToFlight {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign an aircraft type and registration to a flight schedule.
+     * Binds a specific aircraft registration to a flight schedule for operational execution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignFleetToFlight.Params,
@@ -140,31 +164,34 @@ export namespace assignFleetToFlight {
 }
 
 /**
- * Assign an aircraft type and registration to a flight schedule.
+ * Binds a specific aircraft registration to a flight schedule for operational execution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} aircraftRegistration
- * @param {ActionParam.PrimitiveType<"string">} aircraftType
- * @param {ActionParam.PrimitiveType<"timestamp">} [assignedAt]
  * @param {ActionParam.PrimitiveType<"string">} assignedFlightNumber
- * @param {ActionParam.PrimitiveType<"string">} [assignmentStatus]
+ * @param {ActionParam.PrimitiveType<"timestamp">} assignmentDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} [fuelCapacityLitres]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [seatCapacity]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isConfirmed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [seatingCapacity]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignFleetToFlight extends ActionDefinition<assignFleetToFlight.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignFleetToFlight';
-    description: 'Assign an aircraft type and registration to a flight schedule.';
-    displayName: '機材割当';
+    description: 'Binds a specific aircraft registration to a flight schedule for operational execution.';
+    displayName: 'Assign Fleet to Flight';
     modifiedEntities: {
       FleetAssignment: {
         created: true;

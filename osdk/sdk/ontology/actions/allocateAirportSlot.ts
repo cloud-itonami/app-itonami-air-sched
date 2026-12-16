@@ -17,14 +17,8 @@ export namespace allocateAirportSlot {
       nullable: false;
       type: 'string';
     };
-    allocatedAt: {
-      displayName: 'AllocatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    allocationStatus: {
-      displayName: 'AllocationStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -59,23 +53,47 @@ export namespace allocateAirportSlot {
       nullable: false;
       type: 'string';
     };
-    requestedByFlightNumber: {
-      displayName: 'RequestedByFlightNumber';
+    isAllocated: {
+      displayName: 'IsAllocated';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestDate: {
+      displayName: 'RequestDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     slotDate: {
       displayName: 'SlotDate';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    slotDirection: {
+      displayName: 'SlotDirection';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    slotTimeWindow: {
-      displayName: 'SlotTimeWindow';
+    slotTime: {
+      displayName: 'SlotTime';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,14 +110,12 @@ export namespace allocateAirportSlot {
   };
 
   /**
-   * Allocate or deny a pending airport slot request.
+   * Confirms and allocates a previously requested airport slot.
    */
   export interface Params {
     readonly airportCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly allocatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly allocationStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,11 +127,19 @@ export namespace allocateAirportSlot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly requestedByFlightNumber?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isAllocated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly slotDate: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly slotTimeWindow: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requestDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly slotDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly slotDirection?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly slotTime: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace allocateAirportSlot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Allocate or deny a pending airport slot request.
+     * Confirms and allocates a previously requested airport slot.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: allocateAirportSlot.Params,
@@ -140,31 +164,34 @@ export namespace allocateAirportSlot {
 }
 
 /**
- * Allocate or deny a pending airport slot request.
+ * Confirms and allocates a previously requested airport slot.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} airportCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [allocatedAt]
- * @param {ActionParam.PrimitiveType<"string">} [allocationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [requestedByFlightNumber]
- * @param {ActionParam.PrimitiveType<"string">} slotDate
- * @param {ActionParam.PrimitiveType<"string">} slotTimeWindow
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAllocated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [requestDate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} slotDate
+ * @param {ActionParam.PrimitiveType<"string">} [slotDirection]
+ * @param {ActionParam.PrimitiveType<"timestamp">} slotTime
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface allocateAirportSlot extends ActionDefinition<allocateAirportSlot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'allocateAirportSlot';
-    description: 'Allocate or deny a pending airport slot request.';
-    displayName: 'スロット割当';
+    description: 'Confirms and allocates a previously requested airport slot.';
+    displayName: 'Allocate Airport Slot';
     modifiedEntities: {
       AirportSlot: {
         created: true;
